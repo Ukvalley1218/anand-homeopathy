@@ -1,0 +1,63 @@
+@import "tailwindcss";
+
+.ticker-item {
+  color: #ff6d00;
+  font-weight: 500;
+  padding: 0 40px;
+  white-space: nowrap;
+}
+
+@keyframes ticker {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-ticker {
+  animation: ticker 20s linear infinite;
+  display: flex;
+  width: fit-content;
+}
+
+/* Ensure emoji renders properly on all devices */
+.animate-ticker span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* Fix for emoji rendering on mobile */
+.animate-ticker span span[role="img"] {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+  display: inline-block;
+  font-size: 1.1em;
+  line-height: 1;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+html, body {
+  overflow-x: hidden;
+  width: 100%;
+  position: relative;
+  margin: 0;
+  padding: 0;
+}
+
+#root {
+  overflow-x: hidden;
+  width: 100%;
+  position: relative;
+}
+
+/* Optional: Slower animation on mobile for better readability */
+@media (max-width: 640px) {
+  .animate-ticker {
+    animation: ticker 15s linear infinite;
+  }
+}
